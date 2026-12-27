@@ -19,9 +19,13 @@
     }
     #hint {
       position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%);
-      font-size: 12px; letter-spacing: 0.05em; max-width: 90vw; overflow: hidden; text-overflow: ellipsis;
+      font-size: 12px; letter-spacing: 0.05em; max-width: 92vw;
       padding: 8px 15px; border-radius: 999px; background: rgba(20, 16, 36, 0.45); pointer-events: none; opacity: 0.88;
       white-space: nowrap; box-sizing: border-box;
+    }
+    @media (max-width: 520px) {
+      #hint { font-size: 11px; padding: 7px 12px; letter-spacing: 0.02em; }
+      #hint .desktop-only { display: none; }
     }
     #journal-btn {
       position: fixed; right: max(14px, env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); z-index: 32;
@@ -112,7 +116,7 @@
     <div id="journal-head"><span>小王子手账（J）</span><button id="journal-close" title="关闭">×</button></div>
     <ul id="journal-notes"></ul>
   </div>
-  <div id="hint">点击星球漫步 · 点击玫瑰/狐狸对话 · 按 J 手账 · 点星空复位</div>
+  <div id="hint">点星球漫步 · 点角色对话<span class="desktop-only"> · 按 J 手账</span> · 点星空复位</div>
   <div id="loading">
     <div id="loading-text">小星球正在醒来…</div>
     <div id="wx-tip">检测到当前为微信内置预览（未启用 3D 脚本）<br />请点击右上角 <strong>「使用 Microsoft Edge / 浏览器 打开」</strong> 即可游玩</div>
